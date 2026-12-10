@@ -50,7 +50,7 @@ export function LuxPropertyCard({
           alt={title}
           fill
           sizes={feature ? "(max-width: 1023px) 100vw, 66vw" : "(max-width: 1023px) 100vw, 33vw"}
-          quality={85}
+          quality={90}
           priority={priority}
           className="object-cover transition-[transform,opacity] duration-[1400ms] ease-out group-hover:scale-[1.04] group-hover:opacity-90"
         />

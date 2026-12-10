@@ -8,6 +8,7 @@ import { googleTagIds } from "@/lib/google-tag-html";
 import { defaultTheme, themeScript } from "@/lib/site-theme";
 import { WhatsAppFloat } from "@/components/shared/whatsapp-float";
 import { WaFloatWatch } from "@/components/shared/wa-float-watch";
+import { WaterRipple } from "@/components/shared/water-ripple";
 import { whatsAppGateJs } from "@/lib/whatsapp-gate";
 import { SiteTicker } from "@/components/market/market-board";
 import { getDubaiPropertyNews } from "@/lib/dubai-news";
@@ -37,6 +38,7 @@ export default async function WebLayout({ children }: { children: React.ReactNod
       <LuxFooter showAgents={showAgents} />
       <WhatsAppFloat />
       <WaFloatWatch />
+      <WaterRipple />
       {/* Asks for name and mobile before any WhatsApp link opens, so taps become leads */}
       <script dangerouslySetInnerHTML={{ __html: whatsAppGateJs() }} />
       {/* Tag IDs are read when the page is served, so they can be set on Railway without a rebuild */}
