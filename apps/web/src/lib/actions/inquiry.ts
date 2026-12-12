@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { headers } from "next/headers";
 import { sendLeadToFanoApp } from "@/lib/fano-app";
+import { sendLeadEmail } from "@/lib/email";
 import { checkPhone, visitorCountry, PHONE_ERROR } from "@/lib/phone";
 import { visitorDevice } from "@/lib/visitor";
 
@@ -68,18 +69,34 @@ export async function submitInquiry(data: InquiryFormData) {
 
     revalidatePath("/admin/inquiries");
 
-    // Copy it to the Fano team app's Lead inbox once the visitor has their answer.
+    // Once the visitor has their answer, email it to the team and copy it to the team app's Lead inbox.
     // The app sees the website server's location, so pass the visitor's country from Cloudflare.
     const country = (await headers()).get("cf-ipcountry")?.toUpperCase();
     const device = visitorDevice(await headers());
-    if (inquiry.phone) {
-      after(async () => {
-        const property = inquiry.propertyId
-          ? await prisma.property.findUnique({ where: { id: inquiry.propertyId }, select: { title: true } }).catch(() => null)
-          : null;
+    after(async () => {
+      const property = inquiry.propertyId
+        ? await prisma.property.findUnique({ where: { id: inquiry.propertyId }, select: { title: true } }).catch(() => null)
+        : null;
+      const name = `${inquiry.firstName} ${inquiry.lastName}`.trim();
+      // Every enquiry is emailed to the team, phone or not (lib/email.ts)
+      const emailed = sendLeadEmail({
+        inquiryId: savedInquiry.id,
+        name,
+        email: inquiry.email,
+        phone: inquiry.phone,
+        message: inquiry.message,
+        type: inquiry.type,
+        property: property?.title,
+        page,
+        country,
+        device: device ?? undefined,
+        attribution,
+      });
+      // The team app's Lead inbox only takes leads with a phone number
+      if (inquiry.phone) {
         await sendLeadToFanoApp({
           inquiryId: savedInquiry.id,
-          name: `${inquiry.firstName} ${inquiry.lastName}`.trim(),
+          name,
           phone: inquiry.phone!,
           email: inquiry.email,
           message: [inquiry.message, country && country !== "XX" && `Visitor country: ${country}`, device && `Device: ${device}`]
@@ -89,8 +106,9 @@ export async function submitInquiry(data: InquiryFormData) {
           page,
           attribution,
         });
-      });
-    }
+      }
+      await emailed;
+    });
 
     return { success: true, message: "Your inquiry has been submitted successfully." };
   } catch {
