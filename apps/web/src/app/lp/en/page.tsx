@@ -68,7 +68,7 @@ const properties = [
     title: "AHS Twin Towers",
     location: "Sheikh Zayed Road Dubai",
     category: "Grade A offices · Off-plan",
-    price: "AED 3,850 /sq ft",
+    price: "From AED 4.9M",
     img: `${MEDIA}/cad76b38-a1b5-40ad-9f8c-aec5b3e899d8.jpg`,
   },
   {
