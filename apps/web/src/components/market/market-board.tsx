@@ -149,7 +149,7 @@ export function MarketTicker({ items, market, className = "" }: { items: NewsIte
 export function SiteTicker({ items, market }: { items: NewsItem[]; market: MarketSeries[] }) {
   if (items.length === 0 && market.length === 0) return null;
   return (
-    <div className="lx-site-ticker fixed inset-x-0 top-0 z-[55] flex h-9 items-stretch overflow-hidden bg-[#120F0C]">
+    <div className="lx-site-ticker lx-gloss-ticker fixed inset-x-0 top-0 z-[55] flex h-9 items-stretch overflow-hidden bg-[#120F0C]">
       <span className="relative z-10 flex shrink-0 items-center gap-2 bg-[#120F0C] pl-4 pr-3 font-label text-[10px] font-semibold uppercase tracking-[0.24em] text-[#E2A862] shadow-[8px_0_12px_#120F0C] lg:pl-6">
         <span className="lx-live-dot block h-1.5 w-1.5 rounded-full bg-[#5BC08A]" aria-hidden="true" />
         Live

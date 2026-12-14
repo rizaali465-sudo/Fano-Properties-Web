@@ -74,7 +74,7 @@ export function LuxResidences({ properties }: { properties: Listing[] }) {
                       alt={p.title}
                       fill
                       sizes="100vw"
-                      quality={85}
+                      quality={90}
                       className="object-cover"
                     />
                     {/* Gradient */}

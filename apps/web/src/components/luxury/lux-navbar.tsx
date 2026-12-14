@@ -94,9 +94,9 @@ export function LuxNavbar({ showAgents = true }: { showAgents?: boolean }) {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-700",
+          "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500",
           scrolled || mobileOpen
-            ? "bg-lx-page/92 backdrop-blur-md shadow-[0_1px_0_var(--lx-line)]"
+            ? "lx-glossbar"
             : "bg-transparent"
         )}
       >
