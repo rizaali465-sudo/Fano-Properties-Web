@@ -86,6 +86,7 @@ function PropertyCard({
             {formatMoney(price, currency)}
             {priceUnit === "per_sqft" && <span className="ml-1 text-[12px] text-lx-muted">/sq ft</span>}
             {listingType === "rent" && <span className="ml-1 text-[12px] text-lx-muted">/mo</span>}
+            {listingType === "lease" && priceUnit !== "per_sqft" && <span className="ml-1 text-[12px] text-lx-muted">/yr</span>}
           </p>
           {facts.length > 0 && <p className="truncate text-right text-[12px] text-lx-text/55">{facts.join(" · ")}</p>}
         </div>

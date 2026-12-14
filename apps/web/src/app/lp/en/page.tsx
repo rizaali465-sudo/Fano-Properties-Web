@@ -35,8 +35,8 @@ const properties = [
     slug: "poly-clinic",
     title: "Poly Clinic, Sobha Hartland",
     location: "Creek Vistas Grande MBR City",
-    category: "Clinic unit · For rent",
-    price: "AED 2,000,000",
+    category: "Clinic unit · For lease",
+    price: "AED 2,000,000 per year",
     img: `${MEDIA}/c68a7dbd-4942-4a9f-a67a-4a0f032e1b1d.jpg`,
   },
   {
