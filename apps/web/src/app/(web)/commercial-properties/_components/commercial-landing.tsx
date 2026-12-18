@@ -111,8 +111,8 @@ export function CommercialLanding(props: CommercialLandingProps) {
             <Phone className="h-4 w-4" aria-hidden="true" />
             Call +971 4 564 4635
           </a>
-          <a href="https://wa.me/971525719164" target="_blank" rel="noopener noreferrer" className="btn-gold-outline inline-flex items-center gap-2">
-            WhatsApp +971 52 571 9164
+          <a href="https://wa.me/97145644635" target="_blank" rel="noopener noreferrer" className="btn-gold-outline inline-flex items-center gap-2">
+            WhatsApp +971 4 564 4635
           </a>
         </div>
       </PageBanner>

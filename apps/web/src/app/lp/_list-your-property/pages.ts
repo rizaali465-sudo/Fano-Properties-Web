@@ -193,7 +193,7 @@ footer .wrap{padding-block:48px 96px;display:flex;flex-wrap:wrap;align-items:fle
     <nav aria-label="Contact">
       <a class="lang" href="/lp/ar/list-your-property" hreflang="ar" lang="ar">العربية</a>
       <a class="btn icon" href="tel:+97145644635" aria-label="Call Fano Properties on +971 4 564 4635"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a>
-      <a class="btn wa" data-wa href="https://wa.me/971525719164" target="_blank" rel="noopener" aria-label="WhatsApp Fano Properties"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7L4 20z"/></svg><span class="wa-lbl">WhatsApp</span></a>
+      <a class="btn wa" data-wa href="https://wa.me/97145644635" target="_blank" rel="noopener" aria-label="WhatsApp Fano Properties"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7L4 20z"/></svg><span class="wa-lbl">WhatsApp</span></a>
     </nav>
   </div>
 </header>
@@ -210,7 +210,7 @@ footer .wrap{padding-block:48px 96px;display:flex;flex-wrap:wrap;align-items:fle
       <p class="lead">Fano works by introduction. Our buyers are pre-qualified, discreet and motivated, and many acquisitions are agreed before a property is ever listed publicly. Tell us about yours and a senior advisor will come back to you within 24 hours.</p>
       <div class="ctas">
         <a class="btn" href="#list-form">Start your listing<svg class="flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn ghost" data-wa href="https://wa.me/971525719164" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7L4 20z"/></svg>WhatsApp an advisor</a>
+        <a class="btn ghost" data-wa href="https://wa.me/97145644635" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7L4 20z"/></svg>WhatsApp an advisor</a>
       </div>
       <div class="facts">
         <div class="fact"><b>24 h</b><span>Senior advisor reply</span></div>
@@ -303,7 +303,7 @@ footer .wrap{padding-block:48px 96px;display:flex;flex-wrap:wrap;align-items:fle
   <div class="wrap">
     <div class="sh"><p class="label eyebrow">Prefer to talk first</p><h2 class="t">Speak to a senior advisor directly.</h2></div>
     <div class="contacts">
-      <a class="ct" data-wa href="https://wa.me/971525719164" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7L4 20z"/></svg><span><span class="label muted">WhatsApp</span><em class="ltr">+971 52 571 9164</em></span></a>
+      <a class="ct" data-wa href="https://wa.me/97145644635" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7L4 20z"/></svg><span><span class="label muted">WhatsApp</span><em class="ltr">+971 4 564 4635</em></span></a>
       <a class="ct" href="tel:+97145644635"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span><span class="label muted">Office</span><em class="ltr">+971 4 564 4635</em></span></a>
       <a class="ct" href="mailto:info@fanoproperties.com"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg><span><span class="label muted">Email</span><em class="ltr">info@fanoproperties.com</em></span></a>
       <div class="ct"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span><span class="label muted">Visit</span><em>3404, 34th Floor, Churchill Executive Tower, Business Bay, Dubai</em></span></div>
@@ -325,7 +325,7 @@ footer .wrap{padding-block:48px 96px;display:flex;flex-wrap:wrap;align-items:fle
   </div>
 </footer>
 
-<a class="wa-float" data-wa href="https://wa.me/971525719164" target="_blank" rel="noopener" aria-label="WhatsApp Fano Properties"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7L4 20z"/></svg></a>
+<a class="wa-float" data-wa href="https://wa.me/97145644635" target="_blank" rel="noopener" aria-label="WhatsApp Fano Properties"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7L4 20z"/></svg></a>
 
 <script>
 /* Live Dubai film behind the hero: the same free-licence Pexels clips as the Fano team app and the other /lp pages,
@@ -364,7 +364,7 @@ footer .wrap{padding-block:48px 96px;display:flex;flex-wrap:wrap;align-items:fle
    copies it to the Fano team app's Lead inbox, like the website's own List Your Property form. */
 (function(){
 "use strict";
-var LEAD_ENDPOINT="/api/lp/listing",WA="971525719164",LANG=document.documentElement.lang;
+var LEAD_ENDPOINT="/api/lp/listing",WA="97145644635",LANG=document.documentElement.lang;
 var T={"wa": "Hello Fano Properties, I'd like to list my property with you.", "eType": "Please choose the property type.", "eName": "Please enter your name.", "ePhone": "Please enter a valid mobile number, with country code if outside the UAE.", "eEmail": "That email doesn't look right.", "eConsent": "Please tick the box so we can contact you.", "eFail": "Sorry, that didn't go through.", "eRetry": "Please try again, or", "eWa": "message us on WhatsApp", "sending": "Sending…", "submit": "Submit your property", "doneEyebrow": "Details received", "doneTitle": "Thank you, {name}.", "doneBody": "A senior advisor will call you on {phone} within 24 hours to talk through your property.", "doneWa": "Chat now on WhatsApp"};
 document.getElementById("yr").textContent=new Date().getFullYear();
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -604,7 +604,7 @@ footer .wrap{padding-block:48px 96px;display:flex;flex-wrap:wrap;align-items:fle
     <nav aria-label="التواصل">
       <a class="lang" href="/lp/en/list-your-property" hreflang="en" lang="en">English</a>
       <a class="btn icon" href="tel:+97145644635" aria-label="اتصل بفانو العقارية على ‎+971 4 564 4635"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a>
-      <a class="btn wa" data-wa href="https://wa.me/971525719164" target="_blank" rel="noopener" aria-label="تواصل مع فانو العقارية عبر واتساب"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7L4 20z"/></svg><span class="wa-lbl">واتساب</span></a>
+      <a class="btn wa" data-wa href="https://wa.me/97145644635" target="_blank" rel="noopener" aria-label="تواصل مع فانو العقارية عبر واتساب"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7L4 20z"/></svg><span class="wa-lbl">واتساب</span></a>
     </nav>
   </div>
 </header>
@@ -621,7 +621,7 @@ footer .wrap{padding-block:48px 96px;display:flex;flex-wrap:wrap;align-items:fle
       <p class="lead">تعمل فانو العقارية عبر التعارف المباشر. مشترونا مؤهَّلون مسبقاً وجادّون ويقدّرون الخصوصية، وكثير من الصفقات تُتّفق قبل أن يُعرض العقار للعموم. أخبرنا عن عقارك وسيتواصل معك مستشار أول خلال 24 ساعة.</p>
       <div class="ctas">
         <a class="btn" href="#list-form">ابدأ عرض عقارك<svg class="flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn ghost" data-wa href="https://wa.me/971525719164" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7L4 20z"/></svg>تحدّث مع مستشار عبر واتساب</a>
+        <a class="btn ghost" data-wa href="https://wa.me/97145644635" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7L4 20z"/></svg>تحدّث مع مستشار عبر واتساب</a>
       </div>
       <div class="facts">
         <div class="fact"><b>24 ساعة</b><span>رد من مستشار أول</span></div>
@@ -714,7 +714,7 @@ footer .wrap{padding-block:48px 96px;display:flex;flex-wrap:wrap;align-items:fle
   <div class="wrap">
     <div class="sh"><p class="label eyebrow">تفضّل الحديث أولاً؟</p><h2 class="t">تحدّث مباشرة مع مستشار أول.</h2></div>
     <div class="contacts">
-      <a class="ct" data-wa href="https://wa.me/971525719164" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7L4 20z"/></svg><span><span class="label muted">واتساب</span><em class="ltr">+971 52 571 9164</em></span></a>
+      <a class="ct" data-wa href="https://wa.me/97145644635" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7L4 20z"/></svg><span><span class="label muted">واتساب</span><em class="ltr">+971 4 564 4635</em></span></a>
       <a class="ct" href="tel:+97145644635"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span><span class="label muted">المكتب</span><em class="ltr">+971 4 564 4635</em></span></a>
       <a class="ct" href="mailto:info@fanoproperties.com"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg><span><span class="label muted">البريد الإلكتروني</span><em class="ltr">info@fanoproperties.com</em></span></a>
       <div class="ct"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span><span class="label muted">زورونا</span><em>مكتب 3404، الطابق 34، برج تشرشل التنفيذي، الخليج التجاري، دبي</em></span></div>
@@ -736,7 +736,7 @@ footer .wrap{padding-block:48px 96px;display:flex;flex-wrap:wrap;align-items:fle
   </div>
 </footer>
 
-<a class="wa-float" data-wa href="https://wa.me/971525719164" target="_blank" rel="noopener" aria-label="تواصل مع فانو العقارية عبر واتساب"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7L4 20z"/></svg></a>
+<a class="wa-float" data-wa href="https://wa.me/97145644635" target="_blank" rel="noopener" aria-label="تواصل مع فانو العقارية عبر واتساب"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7L4 20z"/></svg></a>
 
 <script>
 /* Live Dubai film behind the hero: the same free-licence Pexels clips as the Fano team app and the other /lp pages,
@@ -775,7 +775,7 @@ footer .wrap{padding-block:48px 96px;display:flex;flex-wrap:wrap;align-items:fle
    copies it to the Fano team app's Lead inbox, like the website's own List Your Property form. */
 (function(){
 "use strict";
-var LEAD_ENDPOINT="/api/lp/listing",WA="971525719164",LANG=document.documentElement.lang;
+var LEAD_ENDPOINT="/api/lp/listing",WA="97145644635",LANG=document.documentElement.lang;
 var T={"wa": "مرحباً فانو العقارية، أرغب في عرض عقاري لديكم.", "eType": "يرجى اختيار نوع العقار.", "eName": "يرجى إدخال اسمك.", "ePhone": "يرجى إدخال رقم جوال صحيح، مع رمز الدولة إن كنت خارج الإمارات.", "eEmail": "يبدو أن البريد الإلكتروني غير صحيح.", "eConsent": "يرجى وضع علامة في المربع لنتمكن من التواصل معك.", "eFail": "عذراً، لم يتم الإرسال.", "eRetry": "يرجى المحاولة مرة أخرى، أو", "eWa": "راسلنا عبر واتساب", "sending": "جارٍ الإرسال…", "submit": "أرسل تفاصيل عقاري", "doneEyebrow": "تم استلام التفاصيل", "doneTitle": "شكراً لك، {name}.", "doneBody": "سيتصل بك مستشار أول على {phone} خلال 24 ساعة لمناقشة عقارك.", "doneWa": "تحدّث الآن عبر واتساب"};
 document.getElementById("yr").textContent=new Date().getFullYear();
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}

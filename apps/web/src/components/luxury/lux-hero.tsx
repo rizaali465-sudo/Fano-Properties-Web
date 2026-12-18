@@ -242,8 +242,8 @@ export function LuxHero({ slides }: { slides: HeroReelSlide[] }) {
         <div className="lg:col-span-8 xl:col-span-7">
           <p className="lx-rise font-sans text-[12px] font-medium uppercase tracking-[2.5px] text-lx-gold">Dubai&rsquo;s finest addresses, by introduction</p>
           <h1 className="lx-rise lx-rise-1 mt-3 font-display font-bold uppercase leading-none text-lx-text">
-            {/* FANO in the logo's own bronze; the rest steps back to espresso */}
-            <span className="block text-[clamp(44px,5.6vw,72px)] tracking-[0.02em]" style={{ color: "var(--lx-logo)" }}>Fano</span>
+            {/* FANO in beige; the rest steps back to espresso */}
+            <span className="block text-[clamp(44px,5.6vw,72px)] tracking-[0.02em]" style={{ color: "var(--lx-hero-fano)", textShadow: "0 2px 3px rgba(43, 37, 32, .22), 0 0 24px rgba(43, 37, 32, .12)" }}>Fano</span>
             <span className="mt-2 block text-[clamp(18px,2.2vw,28px)] tracking-[0.32em] text-lx-text">Properties</span>
           </h1>
           <p className="lx-rise lx-rise-1 mt-4 font-display text-[clamp(18px,1.9vw,24px)] font-normal italic leading-snug text-lx-text/75">
