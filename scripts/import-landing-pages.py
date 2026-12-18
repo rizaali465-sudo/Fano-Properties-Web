@@ -158,7 +158,7 @@ def page(html: str) -> str:
     if 'class="wa-float"' not in html:
         ar = 'lang="ar"' in html[:300]
         label = "تواصل معنا عبر واتساب" if ar else "Chat on WhatsApp"
-        btn = f'<a class="wa-float" target="_blank" rel="noopener" data-wa href="https://wa.me/971525719164" aria-label="WhatsApp"><span class="dot">{WA_SVG}</span><span class="lbl">{label}</span></a>\n'
+        btn = f'<a class="wa-float" target="_blank" rel="noopener" data-wa href="https://wa.me/97145644635" aria-label="WhatsApp"><span class="dot">{WA_SVG}</span><span class="lbl">{label}</span></a>\n'
         # before the page script, so it fills the WhatsApp message for this property
         k = html.rfind("<script>")
         html = html[:k] + btn + html[k:] if k >= 0 else html.replace("</body>", btn + "</body>")
