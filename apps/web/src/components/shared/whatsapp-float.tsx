@@ -1,5 +1,5 @@
 // Round WhatsApp button fixed to the corner of every page, the same one the Fano team app's
-// landing pages use: WhatsApp green with a soft pulse, and a "Chat on WhatsApp" label on computers.
+// landing pages use: Fano beige with a soft pulse, and a "Chat on WhatsApp" label on computers.
 // It sits above the "List Your Property" button. Taps count as whatsapp_click conversions (google-tag.tsx).
 const WA_URL =
   "https://wa.me/97145644635?text=" +

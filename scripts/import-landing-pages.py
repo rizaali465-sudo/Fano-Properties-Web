@@ -47,8 +47,8 @@ EXTRA = """
 .hero-art{display:block}
 .wa-float{position:fixed;right:24px;bottom:24px;z-index:40;display:flex;align-items:center;gap:10px;text-decoration:none}
 html[dir=rtl] .wa-float{right:auto;left:24px;flex-direction:row-reverse}
-.wa-float .dot{position:relative;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(18,140,74,.65),0 2px 6px rgba(0,0,0,.14);transition:transform .15s}
-.wa-float .dot::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:waPulse 2.4s ease-out infinite}
+.wa-float .dot{position:relative;width:60px;height:60px;border-radius:50%;background:#C4AD8E;display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(140,106,71,.6),0 2px 6px rgba(0,0,0,.14);transition:transform .15s}
+.wa-float .dot::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #C4AD8E;animation:waPulse 2.4s ease-out infinite}
 .wa-float:hover .dot{transform:scale(1.07)}
 .wa-float .lbl{order:-1;opacity:0;transform:translateX(6px);pointer-events:none;transition:opacity .2s,transform .2s;background:rgba(43,37,32,.9);color:#F4EFEA;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:600 14px Inter,system-ui,sans-serif;padding:9px 14px;border-radius:12px;box-shadow:var(--shadow);white-space:nowrap}
 html[dir=rtl] .wa-float .lbl{order:0;font-family:"IBM Plex Sans Arabic",Inter,sans-serif}
