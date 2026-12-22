@@ -57,15 +57,15 @@ export function LuxResidences({ properties }: { properties: Listing[] }) {
         ) : (
           <Reveal>
             <div
-              className="relative overflow-hidden rounded-[4px] aspect-[4/3] lg:aspect-[21/9]"
+              className="relative overflow-hidden rounded-[4px] aspect-square sm:aspect-[4/3] lg:aspect-[21/9]"
               onMouseEnter={() => setPaused(true)}
               onMouseLeave={() => setPaused(false)}
             >
               {slides.map((p, i) => {
                 const { headline } = splitListingTitle(p.title);
                 const place = formatPlace(p.location, p.city);
-                const { unitPerSqft, starting } = listingPrices(p);
-                const perSqft = p.priceUnit === "per_sqft" ? null : unitPerSqft;
+                const { unit, unitPerSqft, starting } = listingPrices(p);
+                const perSqft = starting ? starting.perSqft : p.priceUnit === "per_sqft" ? null : unitPerSqft;
                 return (
                   <div
                     key={p.id}
@@ -85,7 +85,7 @@ export function LuxResidences({ properties }: { properties: Listing[] }) {
                       className="object-cover"
                     />
                     {/* Gradient */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-lx-page/85 via-lx-page/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-lx-page via-lx-page/70 to-transparent lg:from-lx-page/90 lg:via-lx-page/30" />
                     {/* Featured badge */}
                     <span className="absolute left-6 top-6 rounded-full border border-lx-gold/60 bg-lx-gold/20 px-3 py-1 font-label text-[9px] font-semibold uppercase tracking-[0.2em] text-lx-gold backdrop-blur-sm">
                       Featured
@@ -96,25 +96,25 @@ export function LuxResidences({ properties }: { properties: Listing[] }) {
                       <h3 className="mt-2 font-display text-[clamp(22px,2.6vw,38px)] font-normal leading-tight text-lx-text">
                         {headline}
                       </h3>
-                      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+                      <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 lg:mt-5 lg:gap-y-3">
                         <p className="font-display text-[20px] text-lx-text">
-                          <span className="mr-2 font-label text-[10px] font-semibold uppercase tracking-[0.2em] text-lx-muted">{p.currency ?? "AED"}</span>
-                          {formatMoney(Number(p.price), p.currency ?? "AED")}
-                          {p.priceUnit === "per_sqft" && <span className="ml-1 text-[13px] text-lx-muted">/sq ft</span>}
+                          <span className="mr-2 font-label text-[10px] font-semibold uppercase tracking-[0.2em] text-lx-text/80">{starting ? "From " : ""}{p.currency ?? "AED"}</span>
+                          {formatMoney(starting ? starting.price : Number(p.price), p.currency ?? "AED")}
+                          {!starting && p.priceUnit === "per_sqft" && <span className="ml-1 text-[13px] text-lx-muted">/sq ft</span>}
                           {p.listingType === "lease" && p.priceUnit !== "per_sqft" && <span className="ml-1 text-[13px] text-lx-muted">/yr</span>}
                         </p>
                         {perSqft && (
-                          <span className="text-[13px] text-lx-text/55">
+                          <span className="text-[13px] text-lx-text/80">
                             {p.currency ?? "AED"} {formatMoney(perSqft)} per sq ft{p.listingType === "lease" ? " a year" : ""}
                           </span>
                         )}
                         {starting && (
-                          <span className="text-[13px] text-lx-text/55">
-                            Project from {p.currency ?? "AED"} {formatMoney(starting.price)}
+                          <span className="text-[13px] text-lx-text/80">
+                            This unit {p.currency ?? "AED"} {formatMoney(unit)}{p.sqft > 0 && `, ${p.sqft.toLocaleString("en-US")} sq ft`}
                           </span>
                         )}
-                        {p.bedrooms > 0 && <span className="text-[13px] text-lx-text/55">{p.bedrooms} bed{p.bedrooms === 1 ? "" : "s"}</span>}
-                        {p.sqft > 0 && <span className="text-[13px] text-lx-text/55">{p.sqft.toLocaleString("en-US")} sq ft</span>}
+                        {p.bedrooms > 0 && <span className="text-[13px] text-lx-text/80">{p.bedrooms} bed{p.bedrooms === 1 ? "" : "s"}</span>}
+                        {!starting && p.sqft > 0 && <span className="text-[13px] text-lx-text/80">{p.sqft.toLocaleString("en-US")} sq ft</span>}
                         <Link
                           href={`/properties/${p.slug}`}
                           className="btn-gold ml-auto"
@@ -134,14 +134,14 @@ export function LuxResidences({ properties }: { properties: Listing[] }) {
                   <button
                     onClick={prev}
                     aria-label="Previous property"
-                    className="absolute left-4 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-lx-gold/40 bg-lx-page/40 text-lx-text backdrop-blur-sm transition-colors hover:border-lx-gold hover:bg-lx-page/70"
+                    className="absolute right-16 top-4 z-20 flex lg:left-4 lg:right-auto lg:top-1/2 lg:-translate-y-1/2 h-10 w-10 items-center justify-center rounded-full border border-lx-gold/40 bg-lx-page/40 text-lx-text backdrop-blur-sm transition-colors hover:border-lx-gold hover:bg-lx-page/70"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
                   <button
                     onClick={next}
                     aria-label="Next property"
-                    className="absolute right-4 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-lx-gold/40 bg-lx-page/40 text-lx-text backdrop-blur-sm transition-colors hover:border-lx-gold hover:bg-lx-page/70"
+                    className="absolute right-4 top-4 z-20 flex lg:top-1/2 lg:-translate-y-1/2 h-10 w-10 items-center justify-center rounded-full border border-lx-gold/40 bg-lx-page/40 text-lx-text backdrop-blur-sm transition-colors hover:border-lx-gold hover:bg-lx-page/70"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>

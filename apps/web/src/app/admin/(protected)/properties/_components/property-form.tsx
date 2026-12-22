@@ -277,7 +277,7 @@ export function PropertyForm({ agents, defaultValues, propertyId, defaultGallery
             </div>
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
-            For sale listings only. The website shows this as &ldquo;Starting price in this project&rdquo;, below this unit&apos;s own price.
+            For sale listings only. The website shows this as the main price (&ldquo;Starting from&rdquo;), with this unit&apos;s own price below it.
           </p>
         </div>
 

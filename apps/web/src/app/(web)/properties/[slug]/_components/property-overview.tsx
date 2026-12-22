@@ -40,7 +40,7 @@ const labelClass = "font-label text-[10px] font-semibold uppercase tracking-[0.1
 export function PropertyOverview({ property }: { property: Property }) {
   const isCommercial = property.propertyType === "commercial";
   const price = typeof property.price === "string" ? parseFloat(property.price) : property.price;
-  const { unitPerSqft, starting } = listingPrices(property);
+  const { unit, unitPerSqft, starting } = listingPrices(property);
   const { headline, details } = splitListingTitle(property.title);
   const address = formatPlace(
     property.location,
@@ -91,38 +91,51 @@ export function PropertyOverview({ property }: { property: Property }) {
           <p className="text-[15px]">{address}</p>
         </div>
 
-        <p className="mt-8 font-display text-[clamp(28px,3.4vw,40px)] font-normal leading-none text-lx-text">
-          {formatPrice(price, property.currency)}
-          {property.priceUnit === "per_sqft" && (
-            <span className="text-lg text-lx-muted"> /sq ft</span>
-          )}
-          {property.listingType === "rent" && (
-            <span className="text-lg text-lx-muted"> /month</span>
-          )}
-          {property.listingType === "lease" && property.priceUnit !== "per_sqft" && (
-            <span className="text-lg text-lx-muted"> per year</span>
-          )}
-        </p>
-        {property.priceUnit !== "per_sqft" && unitPerSqft && (
-          <p className="mt-4 text-[15px] text-lx-text/65">
-            {formatPrice(unitPerSqft, property.currency)} per sq ft{property.listingType === "lease" ? " a year" : ""}
-          </p>
-        )}
-        {starting && (
-          <div className="mt-6 border-l border-lx-gold pl-5">
-            <p className={`text-lx-muted ${labelClass}`}>Starting price in this project</p>
-            <p className="mt-2 text-[17px] text-lx-text">
+        {starting ? (
+          <>
+            <p className={`mt-8 text-lx-muted ${labelClass}`}>Starting from</p>
+            <p className="mt-3 font-display text-[clamp(28px,3.4vw,40px)] font-normal leading-none text-lx-text">
               {formatPrice(starting.price, property.currency)}
-              {starting.perSqft && starting.sqft && (
+            </p>
+            {starting.perSqft && starting.sqft && (
+              <p className="mt-4 text-[15px] text-lx-text/65">
+                {starting.sqft.toLocaleString("en-US")} sq ft, {formatPrice(starting.perSqft, property.currency)} per sq ft
+              </p>
+            )}
+            {property.startingSource && (
+              <p className="mt-1 text-[13px] text-lx-muted">{property.startingSource}</p>
+            )}
+            <div className="mt-6 border-l border-lx-gold pl-5">
+              <p className={`text-lx-muted ${labelClass}`}>The unit listed here</p>
+              <p className="mt-2 text-[17px] text-lx-text">
+                {formatPrice(unit, property.currency)}
                 <span className="text-[15px] text-lx-text/65">
-                  {" "}for {starting.sqft.toLocaleString("en-US")} sq ft, {formatPrice(starting.perSqft, property.currency)} per sq ft
+                  {property.sqft > 0 && ` for ${property.sqft.toLocaleString("en-US")} sq ft`}
+                  {unitPerSqft && `, ${formatPrice(unitPerSqft, property.currency)} per sq ft`}
                 </span>
+              </p>
+            </div>
+          </>
+        ) : (
+          <>
+            <p className="mt-8 font-display text-[clamp(28px,3.4vw,40px)] font-normal leading-none text-lx-text">
+              {formatPrice(price, property.currency)}
+              {property.priceUnit === "per_sqft" && (
+                <span className="text-lg text-lx-muted"> /sq ft</span>
+              )}
+              {property.listingType === "rent" && (
+                <span className="text-lg text-lx-muted"> /month</span>
+              )}
+              {property.listingType === "lease" && property.priceUnit !== "per_sqft" && (
+                <span className="text-lg text-lx-muted"> per year</span>
               )}
             </p>
-            {property.startingSource && (
-              <p className="mt-1 text-[12px] text-lx-muted">{property.startingSource}</p>
+            {property.priceUnit !== "per_sqft" && unitPerSqft && (
+              <p className="mt-4 text-[15px] text-lx-text/65">
+                {formatPrice(unitPerSqft, property.currency)} per sq ft{property.listingType === "lease" ? " a year" : ""}
+              </p>
             )}
-          </div>
+          </>
         )}
       </div>
 
