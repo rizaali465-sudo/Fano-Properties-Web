@@ -94,11 +94,14 @@ function PropertyCard({
           </p>
           {facts.length > 0 && <p className="truncate text-right text-[12px] text-lx-text/55">{facts.join(" · ")}</p>}
         </div>
-        {(perSqft || starting) && (
-          <p className="mt-2 text-[12px] leading-relaxed text-lx-text/55">
-            {perSqft ? `${currency} ${formatMoney(perSqft)} per sq ft${listingType === "lease" ? " a year" : ""}` : null}
-            {perSqft && starting ? " · " : null}
-            {starting ? `project from ${currency} ${formatMoney(starting.price)}` : null}
+        {perSqft && (
+          <p className="mt-2 text-[12px] text-lx-text/55">
+            {currency} {formatMoney(perSqft)} per sq ft{listingType === "lease" ? " a year" : ""}
+          </p>
+        )}
+        {starting && (
+          <p className="mt-1 text-[12px] text-lx-text/55">
+            Project from {currency} {formatMoney(starting.price)}
           </p>
         )}
       </div>
