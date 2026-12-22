@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { cn, isOptimizedImageHost, unitTypeLabel, formatPlace, splitListingTitle } from "@fano/utils";
+import { cn, isOptimizedImageHost, unitTypeLabel, listingPrices, formatPlace, splitListingTitle } from "@fano/utils";
 import { SafeImage } from "./safe-image";
 
 // Tiny navy JPEG used as blur placeholder before the real image loads
@@ -19,6 +19,8 @@ export interface PropertyCardProps {
   listingType: string;
   price: number;
   currency?: string;
+  startingPrice?: number | null;
+  startingSqft?: number | null;
   location: string;
   city: string;
   bedrooms: number;
@@ -38,7 +40,7 @@ function formatMoney(price: number, currency = "AED"): string {
 // the price sits alone in serif. No box, no border. Hover: slow push-in, slight dim.
 function PropertyCard({
   title, slug, propertyType, unitType, priceUnit, listingType, price, currency = "AED",
-  location, city, bedrooms, bathrooms, sqft, coverImage, className, priority = false,
+  location, city, bedrooms, bathrooms, sqft, coverImage, className, priority = false, startingPrice, startingSqft,
 }: PropertyCardProps) {
   const isCommercial = propertyType === "commercial";
   const { headline } = splitListingTitle(title);
@@ -51,6 +53,8 @@ function PropertyCard({
         bathrooms > 0 ? `${bathrooms} bath` : null,
       ]
   ).filter(Boolean) as string[];
+  const { unitPerSqft, starting } = listingPrices({ price, priceUnit, sqft, listingType, startingPrice, startingSqft });
+  const perSqft = priceUnit === "per_sqft" ? null : unitPerSqft;
   const label = listingType === "rent" ? "To let" : listingType === "lease" ? "To lease" : null;
 
   return (
@@ -86,9 +90,17 @@ function PropertyCard({
             {formatMoney(price, currency)}
             {priceUnit === "per_sqft" && <span className="ml-1 text-[12px] text-lx-muted">/sq ft</span>}
             {listingType === "rent" && <span className="ml-1 text-[12px] text-lx-muted">/mo</span>}
+            {listingType === "lease" && priceUnit !== "per_sqft" && <span className="ml-1 text-[12px] text-lx-muted">/yr</span>}
           </p>
           {facts.length > 0 && <p className="truncate text-right text-[12px] text-lx-text/55">{facts.join(" · ")}</p>}
         </div>
+        {(perSqft || starting) && (
+          <p className="mt-2 text-[12px] leading-relaxed text-lx-text/55">
+            {perSqft ? `${currency} ${formatMoney(perSqft)} per sq ft${listingType === "lease" ? " a year" : ""}` : null}
+            {perSqft && starting ? " · " : null}
+            {starting ? `project from ${currency} ${formatMoney(starting.price)}` : null}
+          </p>
+        )}
       </div>
     </Link>
   );

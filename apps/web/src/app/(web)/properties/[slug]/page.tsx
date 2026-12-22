@@ -120,7 +120,7 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
       <PropertyGallery images={allImages} title={property.title} />
 
       <div className="container-site py-12 lg:py-16">
-        <div className="grid gap-12 lg:grid-cols-3 lg:gap-16">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-16">
           {/* Main content */}
           <div className="space-y-16 lg:col-span-2">
             <PropertyOverview property={property as never} />

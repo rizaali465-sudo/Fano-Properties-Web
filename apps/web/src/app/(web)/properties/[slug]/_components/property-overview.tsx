@@ -2,6 +2,7 @@ import { MapPin, Calendar, Eye, BadgeCheck } from "lucide-react";
 import {
   PROPERTY_STATUS_LABELS,
   formatPrice,
+  listingPrices,
   formatDate,
   unitTypeLabel,
   formatPlace,
@@ -18,6 +19,9 @@ interface Property {
   status: string;
   price: number | string;
   priceUnit?: string | null;
+  startingPrice?: number | string | null;
+  startingSqft?: number | null;
+  startingSource?: string | null;
   currency: string;
   location: string;
   city: string;
@@ -36,6 +40,7 @@ const labelClass = "font-label text-[10px] font-semibold uppercase tracking-[0.1
 export function PropertyOverview({ property }: { property: Property }) {
   const isCommercial = property.propertyType === "commercial";
   const price = typeof property.price === "string" ? parseFloat(property.price) : property.price;
+  const { unitPerSqft, starting } = listingPrices(property);
   const { headline, details } = splitListingTitle(property.title);
   const address = formatPlace(
     property.location,
@@ -98,6 +103,27 @@ export function PropertyOverview({ property }: { property: Property }) {
             <span className="text-lg text-lx-muted"> per year</span>
           )}
         </p>
+        {property.priceUnit !== "per_sqft" && unitPerSqft && (
+          <p className="mt-4 text-[15px] text-lx-text/65">
+            {formatPrice(unitPerSqft, property.currency)} per sq ft{property.listingType === "lease" ? " a year" : ""}
+          </p>
+        )}
+        {starting && (
+          <div className="mt-6 border-l border-lx-gold pl-5">
+            <p className={`text-lx-muted ${labelClass}`}>Starting price in this project</p>
+            <p className="mt-2 text-[17px] text-lx-text">
+              {formatPrice(starting.price, property.currency)}
+              {starting.perSqft && starting.sqft && (
+                <span className="text-[15px] text-lx-text/65">
+                  {" "}for {starting.sqft.toLocaleString("en-US")} sq ft, {formatPrice(starting.perSqft, property.currency)} per sq ft
+                </span>
+              )}
+            </p>
+            {property.startingSource && (
+              <p className="mt-1 text-[12px] text-lx-muted">{property.startingSource}</p>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Stats: a hairline row of serif figures */}

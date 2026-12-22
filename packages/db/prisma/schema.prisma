@@ -137,6 +137,12 @@ model Property {
   price           Decimal         @db.Decimal(15, 2)
   currency        String          @default("AED")
   priceUnit       PriceUnit       @default(total)
+  /// Lowest price in the project (AED, total), shown below the listed unit's own price. Empty: not shown.
+  startingPrice   Decimal?        @db.Decimal(15, 2)
+  /// Size in sq ft of the unit the starting price is for, used for its price per sq ft
+  startingSqft    Int?
+  /// Where the starting price comes from, e.g. "Lowest registered sale on DXB Interact, 21 April 2026"
+  startingSource  String?
   location        String
   city            String
   state           String?

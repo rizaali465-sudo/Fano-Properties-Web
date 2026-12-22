@@ -3,12 +3,17 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ChevronRight, ChevronLeft } from "lucide-react";
-import { cn, isOptimizedImageHost, formatPlace, splitListingTitle } from "@fano/utils";
+import { cn, isOptimizedImageHost, listingPrices, formatPlace, splitListingTitle } from "@fano/utils";
 import { SafeImage } from "@fano/ui";
 import { type LuxPropertyCardProps } from "./lux-property-card";
 import { Reveal } from "./reveal";
 
-type Listing = Omit<LuxPropertyCardProps, "price" | "feature" | "priority" | "className"> & { id: string; price: number | string };
+type Listing = Omit<LuxPropertyCardProps, "price" | "feature" | "priority" | "className"> & {
+  id: string;
+  price: number | string;
+  startingPrice?: number | string | null;
+  startingSqft?: number | null;
+};
 
 function formatMoney(price: number, currency = "AED") {
   return new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(price) + (currency === "AED" ? "" : ` ${currency}`);
@@ -59,6 +64,8 @@ export function LuxResidences({ properties }: { properties: Listing[] }) {
               {slides.map((p, i) => {
                 const { headline } = splitListingTitle(p.title);
                 const place = formatPlace(p.location, p.city);
+                const { unitPerSqft, starting } = listingPrices(p);
+                const perSqft = p.priceUnit === "per_sqft" ? null : unitPerSqft;
                 return (
                   <div
                     key={p.id}
@@ -94,7 +101,18 @@ export function LuxResidences({ properties }: { properties: Listing[] }) {
                           <span className="mr-2 font-label text-[10px] font-semibold uppercase tracking-[0.2em] text-lx-muted">{p.currency ?? "AED"}</span>
                           {formatMoney(Number(p.price), p.currency ?? "AED")}
                           {p.priceUnit === "per_sqft" && <span className="ml-1 text-[13px] text-lx-muted">/sq ft</span>}
+                          {p.listingType === "lease" && p.priceUnit !== "per_sqft" && <span className="ml-1 text-[13px] text-lx-muted">/yr</span>}
                         </p>
+                        {perSqft && (
+                          <span className="text-[13px] text-lx-text/55">
+                            {p.currency ?? "AED"} {formatMoney(perSqft)} per sq ft{p.listingType === "lease" ? " a year" : ""}
+                          </span>
+                        )}
+                        {starting && (
+                          <span className="text-[13px] text-lx-text/55">
+                            Project from {p.currency ?? "AED"} {formatMoney(starting.price)}
+                          </span>
+                        )}
                         {p.bedrooms > 0 && <span className="text-[13px] text-lx-text/55">{p.bedrooms} bed{p.bedrooms === 1 ? "" : "s"}</span>}
                         {p.sqft > 0 && <span className="text-[13px] text-lx-text/55">{p.sqft.toLocaleString("en-US")} sq ft</span>}
                         <Link

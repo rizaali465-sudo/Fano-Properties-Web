@@ -7,7 +7,7 @@ import { z } from "zod";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { MediaUpload } from "@fano/ui";
-import { COMMERCIAL_STATUSES, COMMERCIAL_UNIT_TYPES, PROPERTY_STATUS_LABELS, RESIDENTIAL_STATUSES, cn } from "@fano/utils";
+import { COMMERCIAL_STATUSES, COMMERCIAL_UNIT_TYPES, PROPERTY_STATUS_LABELS, RESIDENTIAL_STATUSES, cn, totalPrice } from "@fano/utils";
 import { reportInvalid } from "@/lib/admin-form";
 import { createProperty, updateProperty } from "../_actions";
 
@@ -20,6 +20,11 @@ const count = z.preprocess(
   (v) => (typeof v === "string" ? Math.round(Number(v.replace(/[,\s]/g, "")) || 0) : v),
   z.number({ invalid_type_error: "Enter a number" }).int().min(0, "Cannot be negative")
 );
+// An empty box means "none", and is saved as such so a value can be removed
+const optionalNumber = z.preprocess(
+  (v) => (v == null || (typeof v === "string" && !v.trim()) ? null : typeof v === "string" ? Number(v.replace(/[,\s]/g, "")) : v),
+  z.number({ invalid_type_error: "Enter a number" }).positive("Must be positive").nullable()
+);
 
 const schema = z.object({
   title: z.string().min(1, "Required"),
@@ -29,6 +34,9 @@ const schema = z.object({
   status: z.enum(["available", "sold", "rented", "off_market", "off_payment_plan"]),
   price: money,
   priceUnit: z.enum(["total", "per_sqft"]),
+  startingPrice: optionalNumber,
+  startingSqft: optionalNumber.transform((v) => (v == null ? null : Math.round(v))),
+  startingSource: z.string().trim().max(80, "At most 80 characters").nullable().optional().transform((v) => v || null),
   currency: z.literal("AED"),
   location: z.string().min(1, "Required"),
   city: z.string().min(1, "Required"),
@@ -48,6 +56,9 @@ const schema = z.object({
 }).refine((d) => d.propertyType !== "commercial" || !!d.unitType, {
   message: "Choose a unit type",
   path: ["unitType"],
+}).refine((d) => d.startingPrice == null || d.startingPrice <= totalPrice(d.price, d.priceUnit, d.sqft), {
+  message: "Higher than this unit's own price",
+  path: ["startingPrice"],
 });
 
 type FormData = z.infer<typeof schema>;
@@ -132,6 +143,7 @@ export function PropertyForm({ agents, defaultValues, propertyId, defaultGallery
 
   const onInvalid = reportInvalid({
     location: "Address", sqft: "Square feet", unitType: "Unit type", permitNumber: "DLD permit number",
+    startingPrice: "Starting price", startingSqft: "Starting unit size", startingSource: "Starting price source",
   });
 
   return (
@@ -244,6 +256,29 @@ export function PropertyForm({ agents, defaultValues, propertyId, defaultGallery
               <option value="total">Total price</option>
             </select>
           </div>
+        </div>
+
+        <div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label className={labelCls}>Project starts from (AED)</label>
+              <input {...register("startingPrice")} type="number" step="any" min="0" inputMode="decimal" className={inputCls} placeholder="Optional" />
+              {errors.startingPrice && <p className="text-xs text-[#B0453A] mt-1">{errors.startingPrice.message}</p>}
+            </div>
+            <div>
+              <label className={labelCls}>Size at that price (sq ft)</label>
+              <input {...register("startingSqft")} type="number" step="1" min="0" className={inputCls} placeholder="Optional" />
+              {errors.startingSqft && <p className="text-xs text-[#B0453A] mt-1">{errors.startingSqft.message}</p>}
+            </div>
+            <div>
+              <label className={labelCls}>Source and date</label>
+              <input {...register("startingSource")} className={inputCls} placeholder="Lowest registered sale on DXB Interact, 21 April 2026" />
+              {errors.startingSource && <p className="text-xs text-[#B0453A] mt-1">{errors.startingSource.message}</p>}
+            </div>
+          </div>
+          <p className="mt-2 text-xs text-muted-foreground">
+            For sale listings only. The website shows this as &ldquo;Starting price in this project&rdquo;, below this unit&apos;s own price.
+          </p>
         </div>
 
         {isCommercial && (

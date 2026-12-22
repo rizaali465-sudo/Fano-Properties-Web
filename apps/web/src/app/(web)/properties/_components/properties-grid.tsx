@@ -64,6 +64,8 @@ export async function PropertiesGrid({ filters }: PropertiesGridProps) {
             listingType={property.listingType}
             price={parseFloat(property.price.toString())}
             currency={property.currency}
+            startingPrice={property.startingPrice != null ? Number(property.startingPrice) : null}
+            startingSqft={property.startingSqft}
             location={property.location}
             city={property.city}
             bedrooms={property.bedrooms}
