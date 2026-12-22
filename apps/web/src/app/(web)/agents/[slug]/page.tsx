@@ -167,6 +167,8 @@ export default async function AgentPage({ params }: AgentPageProps) {
                       listingType={p.listingType}
                       price={parseFloat(p.price.toString())}
                       currency={p.currency}
+                      startingPrice={p.startingPrice != null ? Number(p.startingPrice) : null}
+                      startingSqft={p.startingSqft}
                       location={p.location}
                       city={p.city}
                       bedrooms={p.bedrooms}

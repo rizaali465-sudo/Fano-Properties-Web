@@ -8,6 +8,8 @@ interface RelatedPropertiesProps {
     propertyType: string;
     listingType: string;
     price: number | string;
+    startingPrice?: number | string | null;
+    startingSqft?: number | null;
     currency: string;
     unitType?: string | null;
     priceUnit?: string | null;
@@ -41,6 +43,8 @@ export function RelatedProperties({ properties }: RelatedPropertiesProps) {
             listingType={p.listingType}
             price={Number(p.price)}
             currency={p.currency}
+            startingPrice={p.startingPrice != null ? Number(p.startingPrice) : null}
+            startingSqft={p.startingSqft}
             location={p.location}
             city={p.city}
             bedrooms={p.bedrooms}
