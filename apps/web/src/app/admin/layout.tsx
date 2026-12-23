@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
   title: {
@@ -14,7 +13,6 @@ export default function AdminRootLayout({ children }: { children: React.ReactNod
   return (
     <div className="admin-root">
       {children}
-      <Toaster position="bottom-right" richColors />
     </div>
   );
 }
