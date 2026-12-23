@@ -113,7 +113,7 @@ export async function POST(req: Request) {
     `Tapped WhatsApp on: ${where}`,
     answers.length ? `Quick answers: ${answers.join(" · ")}` : "Quick answers: none given",
     d.page && `Page: ${d.page}`,
-    "They were sent on to WhatsApp +971 52 571 9164 and may already have messaged there.",
+    "They were sent on to WhatsApp +971 4 564 4635 and may already have messaged there.",
     country && country !== "XX" && `Visitor country: ${country}`,
     d.cc && d.cc.toUpperCase() !== country && `Phone country: ${d.cc.toUpperCase()}`,
     device && `Device: ${device}`,

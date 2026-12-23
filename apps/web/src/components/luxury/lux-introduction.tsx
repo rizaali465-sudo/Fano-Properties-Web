@@ -5,7 +5,7 @@ import { Reveal } from "./reveal";
 // app: what it does, a link to open it, the one install link, a QR code on computers and a
 // looping 20s promo video of the app (public/fano-app-promo.mp4, muted, 9:16).
 const WA_URL =
-  "https://wa.me/971525719164?text=" +
+  "https://wa.me/97145644635?text=" +
   encodeURIComponent("Hello Fano Properties, I'm looking for a property in Dubai. This is what I need: ");
 
 // fanoproperties.com/listings is the public Fano Properties app; /get has install steps for every phone

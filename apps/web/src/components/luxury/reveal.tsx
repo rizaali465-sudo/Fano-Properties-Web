@@ -3,7 +3,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
-// One quiet rise on first view: 24px over 1.1s, never a bounce
+// A quick cinematic entrance on first view: rises out of a soft focus pull, never a bounce
 export function Reveal({
   children,
   className,
@@ -19,10 +19,10 @@ export function Reveal({
   const Tag = motion[as];
   return (
     <Tag
-      initial={reduce ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={reduce ? false : { opacity: 0, y: 28, scale: 0.985, filter: "blur(8px)" }}
+      whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 1.1, delay, ease: [0.2, 0.65, 0.25, 1] }}
+      transition={{ duration: 0.7, delay: delay * 0.6, ease: [0.16, 1, 0.3, 1] }}
       className={className}
     >
       {children}

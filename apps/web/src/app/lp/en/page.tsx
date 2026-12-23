@@ -28,7 +28,7 @@ const properties = [
     title: "The Symphony by Imtiaz",
     location: "Meydan Dubai",
     category: "Offices · Off-plan",
-    price: "From AED 2.78M",
+    price: "From AED 2,281,188",
     img: `${MEDIA}/f43d86ae-1e7c-4fc1-afba-8d7e2e76779c.jpg`,
   },
   {
@@ -52,7 +52,7 @@ const properties = [
     title: "Sol Luxe by Sol Properties",
     location: "Sheikh Zayed Road Dubai",
     category: "Offices & retail · Off-plan",
-    price: "AED 4,770 /sq ft",
+    price: "From AED 4,725,000",
     img: `${MEDIA}/b73ff245-547e-4ca5-94e2-d6ac901a0c92.jpg`,
   },
   {
@@ -68,7 +68,7 @@ const properties = [
     title: "AHS Twin Towers",
     location: "Sheikh Zayed Road Dubai",
     category: "Grade A offices · Off-plan",
-    price: "AED 3,850 /sq ft",
+    price: "From AED 4.9M",
     img: `${MEDIA}/cad76b38-a1b5-40ad-9f8c-aec5b3e899d8.jpg`,
   },
   {
@@ -76,7 +76,7 @@ const properties = [
     title: "LUMENA by OMNIYAT",
     location: "Business Bay Dubai",
     category: "Offices · Off-plan",
-    price: "AED 5,700 /sq ft",
+    price: "From AED 12,023,095",
     img: `${MEDIA}/789d5274-e8fd-4406-9264-d8104baf8cf8.jpg`,
   },
   {
@@ -84,7 +84,7 @@ const properties = [
     title: "ENARA by OMNIYAT",
     location: "Marasi Bay Business Bay",
     category: "Grand offices · Off-plan",
-    price: "AED 8,600 /sq ft",
+    price: "From AED 18,505,971",
     img: `${MEDIA}/df04e87e-826b-4250-9139-c72bb5f556d3.jpg`,
   },
   {
@@ -108,7 +108,7 @@ const properties = [
     title: "HQ by Rove Office",
     location: "Marasi Drive Business Bay",
     category: "Office · Off-plan",
-    price: "AED 5,759 /sq ft",
+    price: "From AED 2,721,745",
     img: `${MEDIA}/6c5e3b25-622e-4c63-b386-9fc1a071ebf6.jpg`,
   },
 ];
@@ -217,6 +217,10 @@ export default async function LpEnPage() {
             </Link>
           ))}
         </section>
+        <p style={{ maxWidth: "760px", margin: "0 auto", padding: "0 1.5rem 4rem", textAlign: "center", fontSize: "0.8rem", opacity: 0.7 }}>
+          Starting prices for Symphony, Sol Luxe, Lumena, Enara and HQ by Rove are the lowest registered office sales on
+          DXB Interact. Prices are indicative and subject to change.
+        </p>
       </main>
       <LuxFooter showAgents={showAgents} />
       <WhatsAppFloat />

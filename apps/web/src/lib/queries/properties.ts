@@ -6,10 +6,11 @@ import { placeOnMap } from "@/lib/dubai-areas";
 
 // Prisma returns Decimal objects for price/lat/lng which can't cross the
 // Server → Client Component boundary. Convert them to plain numbers here.
-function serialize<T extends { price: unknown; lat?: unknown; lng?: unknown }>(p: T) {
+function serialize<T extends { price: unknown; startingPrice?: unknown; lat?: unknown; lng?: unknown }>(p: T) {
   return {
     ...p,
     price: Number(p.price),
+    startingPrice: p.startingPrice != null ? Number(p.startingPrice) : null,
     lat: p.lat != null ? Number(p.lat) : null,
     lng: p.lng != null ? Number(p.lng) : null,
   };

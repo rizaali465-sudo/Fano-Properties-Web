@@ -37,6 +37,32 @@ export function totalPrice(price: number, priceUnit?: string | null, sqft?: numb
   return priceUnit === "per_sqft" ? price * (sqft ?? 0) : price;
 }
 
+interface PricedListing {
+  price: number | string;
+  priceUnit?: string | null;
+  sqft?: number | null;
+  listingType: string;
+  startingPrice?: number | string | null;
+  startingSqft?: number | null;
+}
+
+/**
+ * The prices a listing shows: the listed unit's own, and the project's starting price when there is one.
+ * A starting price above the listed unit's price contradicts it, so it is not shown.
+ */
+export function listingPrices(p: PricedListing) {
+  const sqft = p.sqft ?? 0;
+  const unit = totalPrice(Number(p.price), p.priceUnit, sqft);
+  const unitPerSqft = p.priceUnit === "per_sqft" ? Number(p.price) : sqft > 0 ? unit / sqft : null;
+  const start = Number(p.startingPrice ?? 0);
+  const startSqft = p.startingSqft ?? 0;
+  const starting =
+    p.listingType === "sale" && start > 0 && (unit <= 0 || start <= unit)
+      ? { price: start, sqft: startSqft > 0 ? startSqft : null, perSqft: startSqft > 0 ? start / startSqft : null }
+      : null;
+  return { unit, unitPerSqft, starting };
+}
+
 export function isVideoUrl(url?: string | null): boolean {
   return !!url && /\.mp4($|\?)/i.test(url);
 }
