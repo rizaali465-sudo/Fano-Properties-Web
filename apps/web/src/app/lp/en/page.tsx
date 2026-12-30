@@ -40,14 +40,6 @@ const properties = [
     img: `${MEDIA}/c68a7dbd-4942-4a9f-a67a-4a0f032e1b1d.jpg`,
   },
   {
-    slug: "palm-jebel-ali-villa",
-    title: "Beachfront Villa, Palm Jebel Ali",
-    location: "Frond N Palm Jebel Ali",
-    category: "Villa · 5 bedrooms",
-    price: "AED 22,000,000",
-    img: `${MEDIA}/25de9424-2da9-4296-846b-5bfed77e3352.jpg`,
-  },
-  {
     slug: "sol-luxe",
     title: "Sol Luxe by Sol Properties",
     location: "Sheikh Zayed Road Dubai",
