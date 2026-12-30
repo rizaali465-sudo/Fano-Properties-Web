@@ -477,7 +477,7 @@ html[data-theme=navy] .done b.ltr{color:#F4EFEA!important}
 (function(){
 "use strict";
 // ---- settings ----
-var LEAD_ENDPOINT = "/api/lead";            // the Fano app Worker — each enquiry becomes a Website lead in the Lead inbox
+var LEAD_ENDPOINT = "/api/lp-lead";         // this website saves each enquiry and hands it to the team app's Lead inbox
 var PROJECT = "The Symphony by Imtiaz";
 var WA = "97145644635";
 var UNITS = [ // from fanoproperties.com/properties/the-symphony-by-imtiaz-offices-business-bay
@@ -557,15 +557,17 @@ form.addEventListener("submit",function(e){
   };
   send.disabled=true;send.textContent="Sending…";
   fetch(LEAD_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||"failed");return j})})
+    .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||!j.ok){var x=new Error("failed");x.status=r.status;x.code=j.error;throw x}return j})})
     .then(function(){
       document.getElementById("form-box").innerHTML='<div class="done"><div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E2A862" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="eyebrow">Enquiry received</div><h2>Thank you, '+esc(name.split(" ")[0])+'</h2><p>A Fano consultant will call you on <b style="color:var(--text)">'+esc(phone)+'</b> shortly with the price list and floor plans for The Symphony.</p><a class="btn" target="_blank" rel="noopener" href="'+waLink()+'">Chat now on WhatsApp</a></div>';
       if(window.dataLayer)window.dataLayer.push({event:"generate_lead",project:PROJECT});
+      if(window.gtag)window.gtag("event","generate_lead",{project:PROJECT});
       if(window.fbq)window.fbq("track","Lead");
     })
     .catch(function(x){
       send.disabled=false;send.textContent="Send my enquiry";
-      err.innerHTML=esc(x&&x.message&&x.message!=="failed"&&x.message.length<120?x.message:"Sorry, that didn't go through.")+' Please try again, or <a href="'+waLink()+'" target="_blank" rel="noopener">message us on WhatsApp</a>.';
+      if(x&&x.code==="phone")return bad(form.phone,"Please enter a valid mobile number with the right country code.");
+      err.innerHTML=(x&&x.status===429?"Too many enquiries from this connection.":"Sorry, that didn't go through.")+' Please try again, or <a href="'+waLink()+'" target="_blank" rel="noopener">message us on WhatsApp</a>.';
     });
 });
 })();
