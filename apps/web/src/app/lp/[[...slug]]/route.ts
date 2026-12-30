@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { NextResponse } from "next/server";
 import { googleTagHead } from "@/lib/google-tag-html";
@@ -27,6 +27,15 @@ function fileFor(slug: string[]): string | null {
   return KEY.test(key) ? `${lang}-${key}.html` : null;
 }
 
+/** Drops a property's card from a list page once its landing page file has been removed */
+async function withoutRemovedPages(html: string): Promise<string> {
+  const files = new Set(await readdir(DIR));
+  return html.replace(
+    /<a class="card pc" href="\/lp\/(en|ar)\/([a-z0-9-]+)">[\s\S]*?<\/a>/g,
+    (card, lang, key) => (files.has(`${lang}-${key}.html`) ? card : ""),
+  );
+}
+
 export async function GET(req: Request, { params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug = [] } = await params;
   const file = fileFor(slug);
@@ -38,6 +47,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug?: s
   } catch {
     return NextResponse.redirect(new URL(slug[0] === "ar" ? "/lp/ar" : "/lp/en", req.url), 302);
   }
+
+  if (slug.length === 1) html = await withoutRemovedPages(html);
 
   const pagePath = `/lp/${slug.join("/")}`;
   // The page's own script keeps the visitor's saved theme; SITE_THEME sets the one shown first
