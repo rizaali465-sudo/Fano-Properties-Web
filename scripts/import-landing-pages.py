@@ -150,6 +150,9 @@ def page(html: str) -> str:
     html = html.replace('style="color:#F4EFEA"', 'style="color:var(--text)"')
     html = html.replace('fill="#C4AD8E"', 'fill="#8C6A47"').replace('logoFull("#C4AD8E"', 'logoFull("#8C6A47"')  # logo: sand is for dark backgrounds, bronze for light
     html = html.replace('fetch("/api/lead"', 'fetch("/api/lp-lead"')
+    html = html.replace('LEAD_ENDPOINT = "/api/lead"', 'LEAD_ENDPOINT = "/api/lp-lead"')  # pages that keep the address in a setting
+    if '"/api/lead"' in html:
+        print("WARNING: a landing page still posts to /api/lead, which this site does not have", file=sys.stderr)
     html = html.replace("</head>", THEME_SCRIPT + "\n</head>", 1)
     ar = 'lang="ar"' in html[:300]
     tip = "تغيير الألوان" if ar else "Switch colour theme"
